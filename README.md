@@ -1120,6 +1120,7 @@ NODE_DEBUG=simple-oracledb
 
 <a name="installation"></a>
 ## Installation
+This library requires Node.js 20 or above (tested on Node.js 20 and 22).<br>
 In order to use this library, just run the following npm install command:
 
 ```sh

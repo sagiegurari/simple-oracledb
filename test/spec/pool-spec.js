@@ -2,7 +2,7 @@
 
 const chai = require('chai');
 const assert = chai.assert;
-const PromiseLib = global.Promise || require('promiscuous');
+const PromiseLib = global.Promise;
 const oracledb = require('../helpers/test-oracledb');
 const Pool = require('../../lib/pool');
 const Connection = require('../../lib/connection');

@@ -2,7 +2,7 @@
 
 const chai = require('chai');
 const assert = chai.assert;
-const PromiseLib = global.Promise || require('promiscuous');
+const PromiseLib = global.Promise;
 const promiseHelper = require('../../lib/promise-helper');
 
 describe('PromiseHelper Tests', function () {

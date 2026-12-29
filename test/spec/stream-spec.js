@@ -3,6 +3,7 @@
 const chai = require('chai');
 const assert = chai.assert;
 const EventEmitter = require('events').EventEmitter;
+const Writable = require('stream').Writable;
 const stream = require('../../lib/stream');
 const utils = require('../helpers/utils');
 
@@ -104,7 +105,7 @@ describe('stream Tests', function () {
 
             stream.write(writable, 'TEST STRING DATA', function (error) {
                 assert.isUndefined(error);
-                assert.equal(0, writable.listeners('error').length);
+                assert.equal(1, writable.listeners('error').length);
 
                 done();
             });
@@ -121,7 +122,7 @@ describe('stream Tests', function () {
 
             stream.write(writable, utils.createBuffer('TEST STRING DATA'), function (error) {
                 assert.isUndefined(error);
-                assert.equal(0, writable.listeners('error').length);
+                assert.equal(1, writable.listeners('error').length);
 
                 done();
             });
@@ -183,10 +184,50 @@ describe('stream Tests', function () {
             stream.write(writable, 'TEST STRING DATA', function (error) {
                 assert.isDefined(error);
                 assert.equal(error.message, 'test');
-                assert.equal(0, writable.listeners('error').length);
+                assert.equal(1, writable.listeners('error').length);
 
                 done();
             });
+        });
+
+        [true, false].forEach(function (sync) {
+            it('write node stream error test, sync: ' + sync, function (done) {
+                const writable = new Writable({
+                    write: function (chunk, encoding, callback) {
+                        const error = new Error('DPI-1040: LOB was already closed');
+
+                        if (sync) {
+                            callback(error);
+                        } else {
+                            setImmediate(callback, error);
+                        }
+                    }
+                });
+
+                stream.write(writable, 'TEST STRING DATA', function (error) {
+                    assert.equal(error.message, 'DPI-1040: LOB was already closed');
+
+                    setImmediate(done);
+                });
+            });
+        });
+
+        it('write error after done test', function (done) {
+            const writable = new EventEmitter();
+            writable.end = function (data, encoding, callback) {
+                callback();
+            };
+
+            let count = 0;
+            stream.write(writable, 'TEST STRING DATA', function (error) {
+                assert.isUndefined(error);
+                count++;
+            });
+
+            writable.emit('error', new Error('test'));
+
+            assert.equal(count, 1);
+            done();
         });
     });
 });
