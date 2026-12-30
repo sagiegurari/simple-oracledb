@@ -8,8 +8,6 @@ module.exports = {
             return Buffer.alloc(value);
         }
 
-        /*eslint-disable no-buffer-constructor*/
-        return new Buffer(value);
-        /*eslint-enable no-buffer-constructor*/
+        return Buffer.from(value);
     }
 };

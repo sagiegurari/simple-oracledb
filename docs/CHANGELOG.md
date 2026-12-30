@@ -1,6 +1,6 @@
 | Date        | Version | Description |
 | ----------- | ------- | ----------- |
-| 2026-12-29  | unreleased | Require Node.js 20 or above, fixed query result streams on newer Node.js versions and fixed LOB write errors being ignored and crashing the process (#34) |
+| 2026-12-30  | v4.0.0 (unreleased) | BREAKING: require Node.js >=20 and change `ResultSetReadStream.closed` to Node.js `Readable.closed` semantics; use `isClosed` for the library state. Fix LOB write errors being ignored; failures now reach the callback and follow the existing rollback behavior when auto-commit is enabled (references #34; live Oracle verification was not performed and the reporter's exact scenario is unconfirmed). Remove the `debuglog`, `promiscuous`, `stylelint`, and `stylelint-config-standard` dependencies; use Node's `util.debuglog`. Support `event-emitter-enhancer`, `funcs-js`, and `node-later` v2 and v3. Pin ESLint to the Node 20-compatible 10.0 line because later 10.x releases introduce Node 22-only transitive engine requirements, and retain Mocha's `strip-json-comments@5.0.3` for Node 20 support. Keep `js-beautify@1.15.4` (the latest 1.x release) because 2.0.3 depends on `nopt@10.0.1`, which requires Node.js >=22.22.2. |
 | 2021-10-22  | v3.0.0  | Add null binding support, update constants with latest changes and do not break by default after run is done |
 | 2020-05-13  | v2.0.0  | Migrate to github actions and upgrade minimal node version |
 | 2019-05-25  | v1.4.2  | Maintenance |
