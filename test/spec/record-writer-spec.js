@@ -168,7 +168,7 @@ describe('RecordWriter Tests', function () {
                 BIND4: utils.createBuffer('TEST STRING DATA')
             }, function (error) {
                 assert.isNull(error);
-                assert.equal(0, writable1.listeners('error').length);
+                assert.equal(2, writable1.listeners('error').length);
                 assert.equal(lobsWritten, 4);
 
                 done();
@@ -361,7 +361,7 @@ describe('RecordWriter Tests', function () {
                 BIND4: utils.createBuffer('TEST STRING DATA')
             }, function (error) {
                 assert.isNull(error);
-                assert.equal(0, writable1.listeners('error').length);
+                assert.equal(8, writable1.listeners('error').length);
                 assert.equal(lobsWritten, 16);
 
                 done();

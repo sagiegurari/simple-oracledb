@@ -2,7 +2,7 @@
 
 const chai = require('chai');
 const assert = chai.assert;
-const PromiseLib = global.Promise || require('promiscuous');
+const PromiseLib = global.Promise;
 
 describe('simple oracledb tests', function () {
     const oracledb = require('../helpers/test-oracledb').create();

@@ -5,7 +5,7 @@
 
 const chai = require('chai');
 const assert = chai.assert;
-const PromiseLib = global.Promise || require('promiscuous');
+const PromiseLib = global.Promise;
 const path = require('path');
 const fs = require('fs');
 const helper = require('../helpers/test-oracledb');

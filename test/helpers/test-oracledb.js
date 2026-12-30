@@ -133,7 +133,7 @@ module.exports = {
         const testStream = new EventEmitter();
         testStream.type = require('../../lib/constants').blobType;
         testStream.end = function (data, callback) {
-            assert.deepEqual(data.toJSON(), (new Buffer(testStream.testData)).toJSON());
+            assert.deepEqual(data.toJSON(), Buffer.from(testStream.testData).toJSON());
             assert.isFunction(callback);
 
             this.emit('end');

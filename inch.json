@@ -7,7 +7,7 @@
     ],
     "excluded": [
       "**/Gruntfile.js",
-      "**/.eslintrc.js",
+      "**/eslint.config.js",
       "**/stylelint.config.js"
     ]
   }
