@@ -1,6 +1,6 @@
 {
   "name": "simple-oracledb",
-  "version": "4.0.0",
+  "version": "5.0.0",
   "description": "Extend capabilities of oracledb with simplified API for quicker development.",
   "author": {
     "name": "Sagie Gur-Ari",
@@ -46,9 +46,9 @@
   },
   "dependencies": {
     "async": "^3.2.6",
-    "event-emitter-enhancer": "^2.0.0 || ^3.0.0",
-    "funcs-js": "^2.0.0 || ^3.0.0",
-    "node-later": "^2.0.0 || ^3.0.0"
+    "event-emitter-enhancer": "^4.0.0",
+    "funcs-js": "^4.0.0",
+    "node-later": "^4.0.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -61,7 +61,7 @@
     "nyc": "^18.0.0"
   },
   "engines": {
-    "node": "^20.19.0 || ^22.13.0 || >=24"
+    "node": ">=22"
   },
   "overrides": {
     "glob": "^15.0.20",
