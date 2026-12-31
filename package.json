@@ -46,7 +46,7 @@
   },
   "dependencies": {
     "async": "^3.2.6",
-    "event-emitter-enhancer": "^4.0.0",
+    "event-emitter-enhancer": "^3.0.0",
     "funcs-js": "^4.0.0",
     "node-later": "^4.0.0"
   },
